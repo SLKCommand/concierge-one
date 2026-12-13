@@ -1,145 +1,944 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Errand Boy</title>
-<meta name="theme-color" content="#18352e">
-<meta name="description" content="Errand Boy marketplace demo: order from local vendors and track your delivery live.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Errand Boy">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script>
-  try { if (localStorage.getItem('concierge-one-lang') === 'he') { document.documentElement.lang = 'he'; document.documentElement.dir = 'rtl'; } } catch (e) {}
-</script>
-<style>
-:root{
-  --green:#18352e; --green2:#24483e; --paper:#f7f5ef; --gold:#b99a60; --gold2:#d9c39a;
-  --ink:#172e2a; --muted:#66756f; --line:#e3e2d8; --card:#fff; --ok:#2e7d55; --warn:#b4772a;
-  --shadow:0 8px 28px rgba(24,53,46,.10); --r:18px;
-  --safe-top:env(safe-area-inset-top,0px); --safe-bot:env(safe-area-inset-bottom,0px);
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:#e9e6dc;color:var(--ink)}
-body{font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;min-height:100vh}
-html[lang="he"] body{font-family:system-ui,-apple-system,"SF Hebrew","Arial Hebrew","Noto Sans Hebrew","Segoe UI",Tahoma,sans-serif}
-button,input,select{font:inherit;color:inherit}
-button{cursor:pointer;border:0;background:none}
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--paper);position:relative;box-shadow:0 0 40px rgba(0,0,0,.08);padding-bottom:calc(84px + var(--safe-bot))}
-header.top{position:sticky;top:0;z-index:1000;background:var(--green);color:var(--paper);padding:calc(10px + var(--safe-top)) 14px 10px}
-.row{display:flex;align-items:center;gap:8px}
-.brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.3px;flex:1;display:flex;align-items:center;gap:8px}
-.brand .logo{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:cover;flex:none;display:block}
-.pill{border:1px solid rgba(247,245,239,.35);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--paper)}
-.pill.on{background:var(--gold);border-color:var(--gold);color:var(--green);font-weight:600}
-.iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);font-size:20px}
-.seg{display:flex;background:rgba(0,0,0,.22);border-radius:12px;padding:3px;flex:1}
-.seg button{flex:1;padding:7px 4px;border-radius:9px;color:var(--paper);font-weight:600;font-size:14px}
-.seg button.on{background:var(--paper);color:var(--green)}
-.demo-strip{background:#efe6d2;color:#6b5527;font-size:12px;text-align:center;padding:5px 10px}
-main{padding:14px}
-h1{font-family:Georgia,serif;font-weight:600;font-size:24px;margin:4px 0 2px}
-h2{font-size:17px;margin:18px 0 10px}
-.muted{color:var(--muted)}
-.small{font-size:13px}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:14px}
-.chip.on{background:var(--green);color:var(--paper);border-color:var(--green)}
-.search{width:100%;border:1px solid var(--line);background:#fff;border-radius:14px;padding:11px 14px;margin:10px 0 4px}
-.vendor{display:flex;gap:12px;align-items:center;width:100%;text-align:start}
-.vthumb{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:32px;flex:none}
-.vname{font-weight:700;font-size:16px}
-.meta{display:flex;gap:10px;font-size:13px;color:var(--muted);margin-top:3px;flex-wrap:wrap}
-.hero{border-radius:var(--r);padding:18px;color:var(--paper);background:linear-gradient(135deg,var(--green),#2d5a4c);margin-bottom:14px;position:relative;overflow:hidden}
-.hero .big{font-size:44px;position:absolute;inset-inline-end:14px;top:10px;opacity:.95}
-.item{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border-bottom:0}
-.iemoji{width:48px;height:48px;border-radius:12px;background:#f3efe4;display:grid;place-items:center;font-size:24px;flex:none}
-.grow{flex:1;min-width:0}
-.price{font-weight:700}
-.qty{display:flex;align-items:center;gap:8px}
-.qty button{width:32px;height:32px;border-radius:50%;background:var(--green);color:var(--paper);font-size:18px;line-height:1}
-.qty button.minus{background:#ece8dc;color:var(--green)}
-.btn{display:block;width:100%;padding:14px;border-radius:14px;background:var(--green);color:var(--paper);font-weight:700;font-size:16px;text-align:center}
-.btn.gold{background:var(--gold);color:var(--green)}
-.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--line)}
-.btn.sm{display:inline-block;width:auto;padding:9px 14px;font-size:14px;border-radius:11px}
-.back{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;padding:4px 0;margin-bottom:6px}
-html[dir="rtl"] .flip{display:inline-block;transform:scaleX(-1)}
-.cartbar{position:fixed;bottom:calc(74px + var(--safe-bot));left:50%;transform:translateX(-50%);width:min(452px,calc(100% - 28px));z-index:900}
-.cartbar .btn{display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(24,53,46,.35)}
-.badge{background:var(--gold);color:var(--green);border-radius:999px;min-width:22px;height:22px;padding:0 7px;display:inline-grid;place-items:center;font-size:12px;font-weight:800}
-nav.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(480px,100%);background:#fff;border-top:1px solid var(--line);display:flex;z-index:950;padding-bottom:var(--safe-bot)}
-nav.bottom button{flex:1;padding:9px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;color:var(--muted);position:relative}
-nav.bottom button .ic{font-size:21px}
-nav.bottom button.on{color:var(--green);font-weight:700}
-nav.bottom .dot{position:absolute;top:6px;inset-inline-end:calc(50% - 20px);width:9px;height:9px;border-radius:50%;background:#d0453b}
-.sumrow{display:flex;justify-content:space-between;padding:4px 0}
-.sumrow.total{font-weight:800;font-size:17px;border-top:1px solid var(--line);margin-top:6px;padding-top:10px}
-.note{background:#f3eddf;border:1px dashed var(--gold);border-radius:14px;padding:10px 12px;font-size:13px;color:#5f4c25;margin:10px 0}
-.status{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;background:#ece8dc;color:var(--green)}
-.status.placed{background:#fbe9d0;color:#8a5a16}
-.status.accepted,.status.preparing,.status.ready{background:#e2ecf7;color:#22507f}
-.status.ontheway{background:#efe2c6;color:#6d5320}
-.status.delivered{background:#dcefe3;color:var(--ok)}
-#mapWrap{position:relative;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);margin-bottom:12px;background:#dfe7e2}
-#map{height:300px;width:100%}
-.mapfail{height:300px;display:grid;place-items:center;color:var(--muted);padding:20px;text-align:center}
-.etabox{position:absolute;top:10px;inset-inline-start:10px;z-index:500;background:var(--green);color:var(--paper);border-radius:14px;padding:8px 12px;box-shadow:var(--shadow)}
-.etabox .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
-.pin{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:#fff;border:3px solid var(--green);box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.pin.home{border-color:var(--gold)}
-.pin.driver{background:var(--gold);border-color:#fff;width:42px;height:42px;font-size:22px}
-.timeline{list-style:none;margin:0;padding:0}
-.timeline li{display:flex;gap:12px;position:relative;padding-bottom:16px}
-.timeline li:last-child{padding-bottom:0}
-.timeline li::before{content:"";position:absolute;inset-inline-start:13px;top:28px;bottom:0;width:2px;background:var(--line)}
-.timeline li:last-child::before{display:none}
-.timeline li.done::before{background:var(--green)}
-.tdot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:13px;flex:none;z-index:1}
-.timeline li.done .tdot{background:var(--green);border-color:var(--green);color:var(--paper)}
-.timeline li.now .tdot{border-color:var(--gold);background:var(--gold);color:var(--green);animation:pulse 1.4s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(185,154,96,.6)}70%{box-shadow:0 0 0 10px rgba(185,154,96,0)}100%{box-shadow:0 0 0 0 rgba(185,154,96,0)}}
-.tlabel{font-weight:700}
-.timeline li:not(.done):not(.now) .tlabel{color:var(--muted);font-weight:500}
-.driver{display:flex;gap:12px;align-items:center}
-.avatar{width:52px;height:52px;border-radius:50%;background:var(--green);color:var(--paper);display:grid;place-items:center;font-size:20px;font-weight:700;flex:none}
-.plate{display:inline-block;border:1.5px solid var(--ink);border-radius:6px;padding:1px 7px;font-weight:800;font-size:12px;letter-spacing:1px;direction:ltr;unicode-bidi:isolate}
-.progress{height:6px;background:#ece8dc;border-radius:99px;overflow:hidden;margin-top:10px}
-.progress>div{height:100%;background:var(--gold);width:0%}
-.ord-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.vpick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.vpick button{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px;text-align:start;display:flex;gap:8px;align-items:center;position:relative}
-.vpick button.on{border-color:var(--green);background:#eef3ef}
-.vpick .badge{position:absolute;top:-7px;inset-inline-end:-6px;background:#d0453b;color:#fff}
-.empty{text-align:center;padding:30px 10px;color:var(--muted)}
-.empty .e{font-size:44px}
-.toast{position:fixed;top:calc(12px + var(--safe-top));left:50%;transform:translate(-50%,-150%);transition:transform .35s ease;z-index:3000;background:var(--ink);color:#fff;padding:12px 16px;border-radius:14px;width:min(440px,calc(100% - 24px));box-shadow:0 10px 30px rgba(0,0,0,.3);display:flex;gap:10px;align-items:center}
-.toast.show{transform:translate(-50%,0)}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:2000;display:flex;align-items:flex-end;justify-content:center}
-.sheet{background:var(--paper);width:min(480px,100%);border-radius:22px 22px 0 0;padding:18px 18px calc(22px + var(--safe-bot));max-height:85vh;overflow:auto}
-.switch{width:50px;height:30px;border-radius:99px;background:#cfcabc;position:relative;flex:none;transition:background .2s}
-.switch::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:inset-inline-start .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.switch.on{background:var(--green)}
-.switch.on::after{inset-inline-start:23px}
-.setrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-bdi{unicode-bidi:isolate}
-.leaflet-container{font:inherit}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Errand Boy</title>
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#13306f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Errand Boy">
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('concierge-one-lang') === 'he') {
+          document.documentElement.lang = 'he';
+          document.documentElement.dir = 'rtl';
+          document.title = 'Errand Boy';
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --ink: #14233f;
+      --muted: #5d6b80;
+      --green: #1b4bb8;
+      --gold: #F5C518;
+      --paper: #f4f7fd;
+      --line: #dde5f4;
+      --shadow: 0 10px 36px #1b56d61a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 15px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    html[lang="he"] body {
+      font-family: "Segoe UI", "SF Hebrew", "Arial Hebrew", "Noto Sans Hebrew", Tahoma, sans-serif;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; border: 0; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid #F5C518;
+      outline-offset: 2px;
+    }
+    header {
+      background: #13306f;
+      color: #fff;
+      padding: 13px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .monogram {
+      border: 2px solid #F5C518;
+      background: #fff;
+      object-fit: cover;
+      color: #e2c899;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 24px Georgia, "Times New Roman", serif;
+      flex: none;
+    }
+    .brand { font: 23px Georgia, "Times New Roman", serif; letter-spacing: .4px; }
+    .brand small {
+      display: block;
+      font: 9px system-ui, sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #cfdcf5;
+    }
+    html[lang="he"] .brand,
+    html[lang="he"] .monogram,
+    html[lang="he"] h1,
+    html[lang="he"] h2,
+    html[lang="he"] .price {
+      font-family: "Times New Roman", "David", "Noto Serif Hebrew", serif;
+      letter-spacing: 0;
+    }
+    html[lang="he"] .brand small,
+    html[lang="he"] .eyebrow {
+      letter-spacing: .4px;
+      text-transform: none;
+      font-size: 11px;
+    }
+    .switch {
+      display: flex;
+      background: #0c2252;
+      border: 1px solid #4a6399;
+      border-radius: 30px;
+      padding: 3px;
+      gap: 3px;
+      flex: none;
+    }
+    .switch button {
+      border-radius: 30px;
+      background: transparent;
+      color: #cdd9f2;
+      padding: 8px 14px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .switch button.on {
+      background: #ffffff;
+      color: #13306f;
+      font-weight: 650;
+    }
+    .shell { max-width: 720px; margin: auto; padding: 25px 24px 60px; }
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+      font-weight: 750;
+      color: #887444;
+      margin: 0;
+    }
+    .hero { margin: 8px 0 22px; }
+    .hero h1 {
+      font: normal clamp(28px, 5vw, 42px)/1.15 Georgia, "Times New Roman", serif;
+      margin: 8px 0 10px;
+      letter-spacing: -1px;
+    }
+    .hero p { color: var(--muted); margin: 0; max-width: 560px; }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .status {
+      font-size: 11px;
+      color: #2f4f86;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      padding: 8px 13px;
+      white-space: nowrap;
+      background: #fff;
+    }
+    .try { font-size: 12px; font-weight: 700; color: #fff; background: #1b4bb8; border-radius: 30px; padding: 8px 13px; text-decoration: none; white-space: nowrap; }
+    .try:hover { background: #2b5fd0; }
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #F5C518;
+      border-radius: 50%;
+      margin-inline-end: 6px;
+    }
+    .nav {
+      display: flex;
+      gap: 4px;
+      overflow: auto;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 20px;
+      scrollbar-width: none;
+    }
+    .nav button {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 14px 13px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      font-size: 14px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .nav button.on {
+      color: var(--ink);
+      border-color: var(--green);
+      font-weight: 700;
+    }
+    .count {
+      color: #1b2340;
+      display: inline-grid;
+      place-items: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin-inline-start: 7px;
+      border-radius: 20px;
+      background: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 { font: normal 25px Georgia, "Times New Roman", serif; margin: 0 0 6px; }
+    .small { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+    .pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 5px 9px;
+      background: #e6eefc;
+      color: #1b4bb8;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+    .pill.gold { background: #f5ecda; color: #84632c; }
+    .pill.gray { background: #edf0eb; color: #65746a; }
+    .chatcard { padding: 0; overflow: hidden; display: flex; flex-direction: column; min-height: 520px; }
+    .chathead {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px;
+    }
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--green);
+      color: #f2e7cf;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font: 20px Georgia, "Times New Roman", serif;
+      flex: none;
+    }
+    .chathead strong { display: block; }
+    .chathead .pill { margin-inline-start: auto; }
+    .messages {
+      padding: 20px;
+      min-height: 280px;
+      max-height: 420px;
+      overflow: auto;
+      background: #f8faff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .bubble {
+      max-width: 88%;
+      padding: 12px 15px;
+      border-radius: 15px;
+      border-end-start-radius: 3px;
+      background: #e9effb;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 14px;
+      align-self: flex-start;
+    }
+    .bubble.user {
+      background: var(--green);
+      color: #fff;
+      align-self: flex-end;
+      border-radius: 15px;
+      border-end-end-radius: 3px;
+    }
+    .bubble .by {
+      display: block;
+      font-size: 10px;
+      font-weight: 700;
+      opacity: .7;
+      margin-bottom: 4px;
+    }
+    .quick { padding: 12px 16px 0; display: flex; gap: 7px; flex-wrap: wrap; }
+    .quick button, .outline {
+      background: #fff;
+      border: 1px solid #cdd8ef;
+      color: var(--green);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .quick button:hover, .outline:hover { background: #e8eefb; }
+    .composer { display: flex; gap: 8px; padding: 12px 16px 16px; }
+    .composer input {
+      flex: 1;
+      min-width: 0;
+      background: #f4f7fd;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 12px;
+      color: var(--ink);
+    }
+    .primary {
+      background: var(--green);
+      color: #fff;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-weight: 650;
+      font-size: 13px;
+    }
+    .primary:hover { background: #2b5fd0; }
+    .request {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .request:first-of-type { margin-top: 0; }
+    .request p { font-size: 14px; color: var(--muted); margin: 8px 0 12px; }
+    .requesttop {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .requesttop h3 { font-size: 16px; margin: 0; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; margin-bottom: 12px; }
+    .meta span { color: var(--muted); }
+    .meta strong { color: var(--ink); font-weight: 650; }
+    .price { font: 22px Georgia, "Times New Roman", serif; color: var(--ink); }
+    .request .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note {
+      background: #f5f1e6;
+      color: #76664b;
+      border-radius: 10px;
+      font-size: 13px;
+      padding: 12px;
+      margin: 12px 0 0;
+    }
+    .formgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin: 10px 0; }
+    .field label { font-size: 12px; color: var(--muted); font-weight: 650; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fbfcfa;
+      padding: 10px;
+      color: var(--ink);
+    }
+    .foot {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 23px;
+      text-align: center;
+    }
+    .textbtn {
+      background: transparent;
+      color: var(--green);
+      text-decoration: underline;
+      font-size: 12px;
+      padding: 0;
+    }
+    .empty { color: var(--muted); padding: 18px 0 6px; font-size: 14px; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #13306f;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 8px 25px #0003;
+      max-width: 90vw;
+      z-index: 99;
+    }
+    .hide { display: none !important; }
+    @media (max-width: 750px) {
+      .shell { padding: 19px 13px 35px; }
+      header { padding: 11px 13px; }
+      .brand { font-size: 19px; }
+      .brand small { font-size: 8px; letter-spacing: 1px; }
+      html[lang="he"] .brand small { font-size: 10px; letter-spacing: .3px; }
+      .monogram { width: 40px; height: 40px; }
+      .switch button { padding: 7px 10px; font-size: 12px; }
+      .hero h1 { font-size: 30px; }
+      .card { padding: 16px; }
+      .chatcard { padding: 0; min-height: 460px; }
+      .messages { min-height: 220px; max-height: 340px; }
+      .nav button { padding: 9px 10px 12px; font-size: 13px; }
+      .formgrid { grid-template-columns: 1fr; }
+      .chathead { padding: 13px; }
+      .bubble { max-width: 94%; }
+    }
+  </style>
 </head>
 <body>
-<div class="app" id="app"></div>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js"></script>
+  <header>
+    <div class="logo">
+      <img class="monogram" src="icons/errand-boy-badge.png" width="44" height="44" alt="">
+      <div class="brand">Errand Boy<small id="tagline">Your personal errand service</small></div>
+    </div>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" id="btnEn" onclick="setLang('en')">English</button>
+      <button type="button" id="btnHe" onclick="setLang('he')">עברית</button>
+    </div>
+  </header>
+  <main class="shell" id="main"></main>
+  <div class="toast hide" id="toast" role="status"></div>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+
+    const LANG_KEY = "concierge-one-lang";
+    const STATE_KEY = "concierge-one-v2";
+
+    const i18n = {
+      en: {
+        docTitle: "Errand Boy",
+        tagline: "Your personal errand service",
+        langGroup: "Language",
+        eyebrow: "Interactive concept",
+        heroTitle: "Just ask. We'll take care of it.",
+        heroText: "Request a dinner, a flight change, a gift, or an errand. Your concierge prepares a plan and waits for your approval.",
+        demoLive: "Demo",
+        tryOpt2: "Try Option 2",
+        tabAsk: "Ask Concierge",
+        tabRequests: "Requests & Approvals",
+        tabPrefs: "Preferences",
+        chatName: "Your concierge",
+        chatStatus: "Here to help",
+        you: "You",
+        botName: "Errand Boy",
+        placeholder: "Type a request…",
+        send: "Send",
+        quickDinner: "Reserve a kosher dinner",
+        quickFlight: "Change a flight",
+        quickGift: "Send a gift",
+        quickErrand: "Family errand",
+        welcome: "Welcome. How can I help today? Reserve a kosher dinner, change a flight, send a gift, or ask me to take care of a family errand.",
+        replyDinner: "I'll reserve a kosher table for four this week at 7:30 p.m., confirm the kashrut supervision, and send the plan for your approval. Estimated total: $180.",
+        replyFlight: "I'll look at alternative flights, keep the family seated together, and send the fare difference for your approval. Estimated difference: $240.",
+        replyGift: "I'll arrange a kosher gift basket for delivery tomorrow afternoon and send the details for your approval. Estimated total: $85.",
+        replyErrand: "I'll arrange a same-day family errand with pickup and drop-off, then send the plan for your approval. Estimated total: $65.",
+        replyCustom: "Thank you — I've prepared a plan for this request and added it for your approval. Estimated total: {price}.",
+        replyApproved: "Thank you — this request is approved. We'll take it from here.",
+        replyDeclined: "Understood. This request has been declined. Tell me if you'd like a different option.",
+        reqDinnerTitle: "Kosher dinner reservation",
+        reqDinnerDetail: "Table for four at a kosher restaurant this week at 7:30 p.m. Supervision and a quiet table to be confirmed.",
+        vendorDinner: "Olive Table",
+        reqFlightTitle: "Flight change",
+        reqFlightDetail: "Change the family flight and keep everyone seated together. Fare difference and airline rules to be confirmed.",
+        vendorFlight: "Meridian Travel Desk",
+        reqGiftTitle: "Gift delivery",
+        reqGiftDetail: "A thoughtful kosher gift basket delivered tomorrow afternoon.",
+        vendorGift: "Golden Crumb Bakery",
+        reqErrandTitle: "Family errand",
+        reqErrandDetail: "Pickup and drop-off of family items around town this afternoon.",
+        vendorErrand: "Personal Errand Network",
+        reqCustomTitle: "Special request",
+        vendorCustom: "Concierge team",
+        statusPending: "Awaiting approval",
+        statusApproved: "Approved",
+        statusDeclined: "Declined",
+        approve: "Approve",
+        decline: "Decline",
+        requestsTitle: "Requests & Approvals",
+        requestsIntro: "Review each plan, then approve or decline.",
+        requestsEmpty: "No requests yet. Ask the concierge to get started.",
+        vendorLabel: "Partner",
+        priceLabel: "Estimated total",
+        approvedNote: "Approved. Your concierge will take it from here.",
+        declinedNote: "Declined. You can send a new request anytime.",
+        toastCreated: "Request added for your approval",
+        toastApproved: "Request approved",
+        toastDeclined: "Request declined",
+        toastSaved: "Preferences saved",
+        toastReset: "Demo reset",
+        prefsTitle: "Preferences",
+        prefsIntro: "Tell us once, not every time you ask.",
+        labelName: "Name",
+        labelArea: "Home area",
+        labelKosher: "Kosher needs",
+        labelLimit: "Approval limit",
+        labelBilling: "Billing preference",
+        limitEvery: "Approve every purchase",
+        limit100: "Pre-approve up to $100",
+        limit500: "Pre-approve up to $500",
+        payInvoice: "Invoice",
+        payCard: "Secure card on file",
+        payEach: "Pay per request",
+        savePrefs: "Save preferences",
+        billingNote: "Demo only. No card details are collected.",
+        demoNote: "This is a simulation. No real bookings or payments are made.",
+        reset: "Reset demo",
+        resetConfirm: "Reset all demo activity?",
+        defaultName: "The Cohen Family",
+        defaultArea: "North Miami Beach, FL",
+        defaultKosher: "Strict kosher — confirm acceptable supervision"
+      },
+      he: {
+        docTitle: "Errand Boy",
+        tagline: "שירות אישי לניהול החיים",
+        langGroup: "שפה",
+        eyebrow: "הדגמה אינטראקטיבית",
+        heroTitle: "פשוט מבקשים. אנחנו דואגים להכול.",
+        heroText: "הזמנת ארוחה, שינוי טיסה, משלוח מתנה או סידור. הקונסיירז׳ מכין הצעה וממתין לאישור שלכם.",
+        demoLive: "הדגמה",
+        tryOpt2: "לאפשרות 2",
+        tabAsk: "פנייה לקונסיירז׳",
+        tabRequests: "בקשות ואישורים",
+        tabPrefs: "העדפות",
+        chatName: "הקונסיירז׳ שלכם",
+        chatStatus: "כאן בשבילכם",
+        you: "אתם",
+        botName: "Errand Boy",
+        placeholder: "כתבו בקשה…",
+        send: "שליחה",
+        quickDinner: "הזמנת ארוחה כשרה",
+        quickFlight: "שינוי טיסה",
+        quickGift: "משלוח מתנה",
+        quickErrand: "סידור למשפחה",
+        welcome: "שלום, איך אפשר לעזור היום? אפשר להזמין ארוחה כשרה, לשנות טיסה, לשלוח מתנה, או לבקש שנטפל בסידור למשפחה.",
+        replyDinner: "אשמור שולחן כשר לארבעה סועדים השבוע בשעה 19:30, אוודא את ההשגחה ואשלח את ההצעה לאישור. הערכת עלות: 180 דולר.",
+        replyFlight: "אבדוק טיסות חלופיות, אשמור את בני המשפחה ביחד ואשלח את הפרש המחיר לאישור. הערכת הפרש: 240 דולר.",
+        replyGift: "אסדר משלוח של סל מתנות כשר למחר אחר הצהריים ואשלח את הפרטים לאישור. הערכת עלות: 85 דולר.",
+        replyErrand: "אסדר סידור למשפחה להיום, עם איסוף והגעה, ואשלח את התכנית לאישור. הערכת עלות: 65 דולר.",
+        replyCustom: "תודה, הכנתי תכנית לבקשה והוספתי אותה לאישור. הערכת עלות: {price}.",
+        replyApproved: "תודה, הבקשה אושרה. אנחנו ממשיכים מכאן.",
+        replyDeclined: "הובן. הבקשה נדחתה. ספרו לי אם תרצו אפשרות אחרת.",
+        reqDinnerTitle: "הזמנת ארוחה כשרה",
+        reqDinnerDetail: "שולחן לארבעה במסעדה כשרה השבוע בשעה 19:30. יש לוודא השגחה ולבקש שולחן שקט.",
+        vendorDinner: "שולחן הזית",
+        reqFlightTitle: "שינוי טיסה",
+        reqFlightDetail: "שינוי טיסת המשפחה והושבה משותפת. הפרש המחיר וכללי חברת התעופה יאושרו מראש.",
+        vendorFlight: "דלפק הנסיעות מרידיאן",
+        reqGiftTitle: "משלוח מתנה",
+        reqGiftDetail: "סל מתנות כשר ומעוצב, למשלוח מחר אחר הצהריים.",
+        vendorGift: "מאפיית הפירור הזהוב",
+        reqErrandTitle: "סידור למשפחה",
+        reqErrandDetail: "איסוף ומסירה של סידורים באזור היום אחר הצהריים.",
+        vendorErrand: "רשת הסידורים האישית",
+        reqCustomTitle: "בקשה מיוחדת",
+        vendorCustom: "צוות הקונסיירז׳",
+        statusPending: "ממתין לאישור",
+        statusApproved: "אושר",
+        statusDeclined: "נדחה",
+        approve: "אישור",
+        decline: "דחייה",
+        requestsTitle: "בקשות ואישורים",
+        requestsIntro: "עיינו בכל הצעה, ואז אשרו או דחו.",
+        requestsEmpty: "אין בקשות כרגע. פנו לקונסיירז׳ כדי להתחיל.",
+        vendorLabel: "ספק",
+        priceLabel: "הערכת עלות",
+        approvedNote: "אושר. הקונסיירז׳ ימשיך מכאן.",
+        declinedNote: "נדחה. אפשר תמיד לשלוח בקשה חדשה.",
+        toastCreated: "הבקשה נוספה וממתינה לאישור",
+        toastApproved: "הבקשה אושרה",
+        toastDeclined: "הבקשה נדחתה",
+        toastSaved: "ההעדפות נשמרו",
+        toastReset: "ההדגמה אופסה",
+        prefsTitle: "העדפות",
+        prefsIntro: "מספיק לספר לנו פעם אחת, לא בכל בקשה.",
+        labelName: "שם",
+        labelArea: "אזור מגורים",
+        labelKosher: "דרישות כשרות",
+        labelLimit: "תקרת אישור",
+        labelBilling: "העדפת תשלום",
+        limitEvery: "לאשר כל רכישה",
+        limit100: "אישור מראש עד 100 דולר",
+        limit500: "אישור מראש עד 500 דולר",
+        payInvoice: "חשבונית",
+        payCard: "כרטיס שמור במערכת מאובטחת",
+        payEach: "תשלום לפי בקשה",
+        savePrefs: "שמירת העדפות",
+        billingNote: "הדגמה בלבד. לא נאספים פרטי כרטיס אשראי.",
+        demoNote: "זו הדגמה בלבד. לא מתבצעות הזמנות או תשלומים אמיתיים.",
+        reset: "איפוס ההדגמה",
+        resetConfirm: "האם לאפס את כל פעילות ההדגמה?",
+        defaultName: "משפחת כהן",
+        defaultArea: "נורת׳ מיאמי ביץ׳, פלורידה",
+        defaultKosher: "כשרות מהודרת — יש לוודא השגחה מקובלת"
+      }
+    };
+
+    const KINDS = {
+      dinner: { price: 180, title: "reqDinnerTitle", detail: "reqDinnerDetail", vendor: "vendorDinner", reply: "replyDinner", prompt: "quickDinner" },
+      flight: { price: 240, title: "reqFlightTitle", detail: "reqFlightDetail", vendor: "vendorFlight", reply: "replyFlight", prompt: "quickFlight" },
+      gift: { price: 85, title: "reqGiftTitle", detail: "reqGiftDetail", vendor: "vendorGift", reply: "replyGift", prompt: "quickGift" },
+      errand: { price: 65, title: "reqErrandTitle", detail: "reqErrandDetail", vendor: "vendorErrand", reply: "replyErrand", prompt: "quickErrand" },
+      custom: { price: 120, title: "reqCustomTitle", detail: null, vendor: "vendorCustom", reply: "replyCustom", prompt: null }
+    };
+
+    function t(key, vars) {
+      let s = (i18n[lang] && i18n[lang][key]) || i18n.en[key] || key;
+      if (vars) {
+        Object.keys(vars).forEach((k) => {
+          s = s.replaceAll("{" + k + "}", vars[k]);
+        });
+      }
+      return s;
+    }
+
+    function money(n) {
+      return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 0 });
+    }
+
+    function defaultProfile() {
+      return {
+        name: i18n.en.defaultName,
+        location: i18n.en.defaultArea,
+        kosher: i18n.en.defaultKosher,
+        budget: "every",
+        payment: "invoice"
+      };
+    }
+
+    function initialState() {
+      return {
+        tab: "ask",
+        messages: [{ by: "bot", key: "welcome" }],
+        requests: [],
+        profile: defaultProfile()
+      };
+    }
+
+    let lang = "en";
+    try {
+      lang = localStorage.getItem(LANG_KEY) === "he" ? "he" : "en";
+    } catch (e) {
+      lang = "en";
+    }
+
+    let state;
+    try {
+      state = JSON.parse(localStorage.getItem(STATE_KEY)) || initialState();
+    } catch (e) {
+      state = initialState();
+    }
+    if (!state || !Array.isArray(state.messages) || !Array.isArray(state.requests) || !state.profile) {
+      state = initialState();
+    }
+    if (!["ask", "requests", "prefs"].includes(state.tab)) state.tab = "ask";
+
+    function save() {
+      try { localStorage.setItem(STATE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function saveLang() {
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+    }
+
+    function applyDocLang() {
+      document.documentElement.lang = lang === "he" ? "he" : "en";
+      document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
+      document.title = t("docTitle");
+      const tag = $("tagline");
+      if (tag) tag.textContent = t("tagline");
+      const group = document.querySelector(".switch");
+      if (group) group.setAttribute("aria-label", t("langGroup"));
+      const en = $("btnEn");
+      const he = $("btnHe");
+      if (en) en.classList.toggle("on", lang === "en");
+      if (he) he.classList.toggle("on", lang === "he");
+    }
+
+    function displayProfileValue(field) {
+      const val = state.profile[field];
+      const map = { name: "defaultName", location: "defaultArea", kosher: "defaultKosher" };
+      const key = map[field];
+      if (key && (val === i18n.en[key] || val === i18n.he[key])) return t(key);
+      return val || "";
+    }
+
+    function persistProfileDefaults() {
+      const map = { name: "defaultName", location: "defaultArea", kosher: "defaultKosher" };
+      Object.keys(map).forEach((field) => {
+        const val = state.profile[field];
+        const key = map[field];
+        if (val === i18n.en[key] || val === i18n.he[key]) {
+          state.profile[field] = i18n[lang][key];
+        }
+      });
+    }
+
+    function setLang(next) {
+      lang = next === "he" ? "he" : "en";
+      persistProfileDefaults();
+      saveLang();
+      save();
+      render();
+    }
+
+    function tab(id) {
+      state.tab = id;
+      save();
+      render();
+    }
+
+    let timer;
+    function toast(key) {
+      $("toast").textContent = t(key);
+      $("toast").classList.remove("hide");
+      clearTimeout(timer);
+      timer = setTimeout(() => $("toast").classList.add("hide"), 2600);
+    }
+
+    function pendingCount() {
+      return state.requests.filter((r) => r.status === "pending").length;
+    }
+
+    function badge(status) {
+      const key = status === "pending" ? "statusPending" : status === "approved" ? "statusApproved" : "statusDeclined";
+      const cls = status === "pending" ? "gold" : status === "approved" ? "" : "gray";
+      return `<span class="pill ${cls}">${esc(t(key))}</span>`;
+    }
+
+    function classify(text) {
+      const l = text.toLowerCase();
+      const prompts = ["dinner", "flight", "gift", "errand"];
+      for (const kind of prompts) {
+        if (text === i18n.en[KINDS[kind].prompt] || text === i18n.he[KINDS[kind].prompt]) return kind;
+      }
+      if (/ארוחה|מסעדה|שולחן|כשרה|dinner|restaurant|reserv/.test(l)) return "dinner";
+      if (/טיסה|טיסות|flight|airfare|airline/.test(l)) return "flight";
+      if (/מתנה|סל מתנות|gift|basket|flowers|delivery/.test(l)) return "gift";
+      if (/סידור|סידורים|errand|pickup|drop-off|drop off/.test(l)) return "errand";
+      return "custom";
+    }
+
+    function messageText(m) {
+      if (m.key) {
+        if (m.key === "replyCustom") return t("replyCustom", { price: money(m.price || 120) });
+        return t(m.key);
+      }
+      return m.text || "";
+    }
+
+    function send(text, kind) {
+      text = String(text || "").trim();
+      if (!text) return;
+      const chosen = kind || classify(text);
+      const meta = KINDS[chosen] || KINDS.custom;
+      const userMsg = meta.prompt && (text === i18n.en[meta.prompt] || text === i18n.he[meta.prompt] || kind)
+        ? { by: "user", key: meta.prompt }
+        : { by: "user", text: text };
+      state.messages.push(userMsg);
+      const request = {
+        id: Date.now(),
+        kind: chosen,
+        status: "pending",
+        price: meta.price,
+        userText: chosen === "custom" ? text : undefined
+      };
+      state.requests.unshift(request);
+      const botMsg = { by: "bot", key: meta.reply };
+      if (chosen === "custom") botMsg.price = meta.price;
+      state.messages.push(botMsg);
+      save();
+      render();
+      toast("toastCreated");
+    }
+
+    function quick(kind) {
+      send(t(KINDS[kind].prompt), kind);
+    }
+
+    function onCompose(e) {
+      e.preventDefault();
+      const input = $("composer");
+      if (!input) return;
+      send(input.value);
+    }
+
+    function get(id) {
+      return state.requests.find((r) => r.id === id);
+    }
+
+    function decide(id, status) {
+      const r = get(id);
+      if (!r || r.status !== "pending") return;
+      r.status = status;
+      state.messages.push({ by: "bot", key: status === "approved" ? "replyApproved" : "replyDeclined" });
+      save();
+      render();
+      toast(status === "approved" ? "toastApproved" : "toastDeclined");
+    }
+
+    function saveProfile(e) {
+      e.preventDefault();
+      Object.assign(state.profile, {
+        name: $("pname").value,
+        location: $("ploc").value,
+        kosher: $("pkosher").value,
+        budget: $("pbudget").value,
+        payment: $("ppay").value
+      });
+      save();
+      render();
+      toast("toastSaved");
+    }
+
+    function resetDemo() {
+      if (!confirm(t("resetConfirm"))) return;
+      state = initialState();
+      persistProfileDefaults();
+      save();
+      render();
+      toast("toastReset");
+    }
+
+    function requestTitle(r) {
+      const meta = KINDS[r.kind] || KINDS.custom;
+      return t(meta.title);
+    }
+
+    function requestDetail(r) {
+      if (r.kind === "custom") return r.userText || t("reqCustomTitle");
+      const meta = KINDS[r.kind] || KINDS.custom;
+      return meta.detail ? t(meta.detail) : (r.userText || "");
+    }
+
+    function requestCard(r) {
+      const meta = KINDS[r.kind] || KINDS.custom;
+      const pending = r.status === "pending";
+      const note = r.status === "approved" ? t("approvedNote") : r.status === "declined" ? t("declinedNote") : "";
+      return `<article class="request">
+        <div class="requesttop"><h3>${esc(requestTitle(r))}</h3>${badge(r.status)}</div>
+        <p>${esc(requestDetail(r))}</p>
+        <div class="meta">
+          <span>${esc(t("vendorLabel"))}: <strong>${esc(t(meta.vendor))}</strong></span>
+          <span>${esc(t("priceLabel"))}: <strong class="price">${esc(money(r.price))}</strong></span>
+        </div>
+        ${pending ? `<div class="buttons">
+          <button type="button" class="primary" onclick="decide(${r.id}, 'approved')">${esc(t("approve"))}</button>
+          <button type="button" class="outline" onclick="decide(${r.id}, 'declined')">${esc(t("decline"))}</button>
+        </div>` : `<div class="note">${esc(note)}</div>`}
+      </article>`;
+    }
+
+    function askPage() {
+      const messages = state.messages.map((m) => {
+        const who = m.by === "user" ? t("you") : t("botName");
+        return `<div class="bubble ${m.by === "user" ? "user" : ""}"><span class="by">${esc(who)}</span>${esc(messageText(m))}</div>`;
+      }).join("");
+      return `<section class="card chatcard">
+        <div class="chathead">
+          <div class="avatar">C</div>
+          <div><strong>${esc(t("chatName"))}</strong><span class="small" style="margin:0">${esc(t("chatStatus"))}</span></div>
+          <span class="pill">${esc(t("demoLive"))}</span>
+        </div>
+        <div class="messages" id="messages">${messages}</div>
+        <div class="quick">
+          <button type="button" onclick="quick('dinner')">${esc(t("quickDinner"))}</button>
+          <button type="button" onclick="quick('flight')">${esc(t("quickFlight"))}</button>
+          <button type="button" onclick="quick('gift')">${esc(t("quickGift"))}</button>
+          <button type="button" onclick="quick('errand')">${esc(t("quickErrand"))}</button>
+        </div>
+        <form class="composer" onsubmit="onCompose(event)">
+          <input id="composer" autocomplete="off" placeholder="${esc(t("placeholder"))}">
+          <button class="primary" type="submit">${esc(t("send"))}</button>
+        </form>
+      </section>`;
+    }
+
+    function requestsPage() {
+      const list = state.requests.length
+        ? state.requests.map(requestCard).join("")
+        : `<p class="empty">${esc(t("requestsEmpty"))}</p>`;
+      return `<section class="card">
+        <h2>${esc(t("requestsTitle"))}</h2>
+        <p class="small">${esc(t("requestsIntro"))}</p>
+        ${list}
+      </section>`;
+    }
+
+    function prefsPage() {
+      const p = state.profile;
+      const opt = (value, key, current) =>
+        `<option value="${value}" ${current === value ? "selected" : ""}>${esc(t(key))}</option>`;
+      return `<section class="card">
+        <h2>${esc(t("prefsTitle"))}</h2>
+        <p class="small">${esc(t("prefsIntro"))}</p>
+        <form onsubmit="saveProfile(event)">
+          <div class="formgrid">
+            <div class="field"><label for="pname">${esc(t("labelName"))}</label>
+              <input id="pname" value="${esc(displayProfileValue("name"))}" required></div>
+            <div class="field"><label for="ploc">${esc(t("labelArea"))}</label>
+              <input id="ploc" value="${esc(displayProfileValue("location"))}"></div>
+          </div>
+          <div class="field"><label for="pkosher">${esc(t("labelKosher"))}</label>
+            <input id="pkosher" value="${esc(displayProfileValue("kosher"))}"></div>
+          <div class="field"><label for="pbudget">${esc(t("labelLimit"))}</label>
+            <select id="pbudget">
+              ${opt("every", "limitEvery", p.budget)}
+              ${opt("100", "limit100", p.budget)}
+              ${opt("500", "limit500", p.budget)}
+            </select>
+          </div>
+          <div class="field"><label for="ppay">${esc(t("labelBilling"))}</label>
+            <select id="ppay">
+              ${opt("invoice", "payInvoice", p.payment)}
+              ${opt("card", "payCard", p.payment)}
+              ${opt("each", "payEach", p.payment)}
+            </select>
+          </div>
+          <button class="primary" type="submit">${esc(t("savePrefs"))}</button>
+        </form>
+        <div class="note">${esc(t("billingNote"))}</div>
+      </section>`;
+    }
+
+    function render() {
+      applyDocLang();
+      const n = pendingCount();
+      const badgeHtml = n ? `<span class="count">${n}</span>` : "";
+      const pages = { ask: askPage, requests: requestsPage, prefs: prefsPage };
+      const tabs = [
+        ["ask", t("tabAsk"), ""],
+        ["requests", t("tabRequests"), badgeHtml],
+        ["prefs", t("tabPrefs"), ""]
+      ];
+      $("main").innerHTML = `
+        <div class="hero">
+          <div class="hero-top">
+            <p class="eyebrow">${esc(t("eyebrow"))}</p>
+            <span style="display:flex;gap:8px;align-items:center"><span class="status"><span class="dot"></span>${esc(t("demoLive"))}</span><a class="try" href="./option2/">${esc(t("tryOpt2"))} →</a></span>
+          </div>
+          <h1>${esc(t("heroTitle"))}</h1>
+          <p>${esc(t("heroText"))}</p>
+        </div>
+        <div class="nav">
+          ${tabs.map(([id, label, extra]) =>
+            `<button type="button" class="${state.tab === id ? "on" : ""}" onclick="tab('${id}')">${esc(label)}${extra}</button>`
+          ).join("")}
+        </div>
+        ${(pages[state.tab] || askPage)()}
+        <p class="foot">${esc(t("demoNote"))} · <button type="button" class="textbtn" onclick="resetDemo()">${esc(t("reset"))}</button></p>`;
+      const m = $("messages");
+      if (m) m.scrollTop = m.scrollHeight;
+    }
+
+    render();
+    if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(function () {});
+  </script>
 </body>
 </html>
