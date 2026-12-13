@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Errand Boy</title>
+<meta name="theme-color" content="#1B56D6">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Errand Boy">
+<link rel="icon" type="image/png" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<script>
+(function(){try{if(localStorage.getItem('errand-boy-lang')==='he'||(!localStorage.getItem('errand-boy-lang')&&localStorage.getItem('concierge-one-lang')==='he')){document.documentElement.lang='he';document.documentElement.dir='rtl';}}catch(e){}})();
+</script>
+<style>
+:root{--blue:#1B56D6;--navy:#0F2F7A;--sky:#EAF1FF;--yellow:#F5C518;--ink:#13203d;--muted:#5d6b86;--line:#dfe7f6;--ok:#16a34a;--bar:68px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:#f4f7fd;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 16px)}
+html[lang=he] body{font-family:"Segoe UI","SF Hebrew","Arial Hebrew","Noto Sans Hebrew",Tahoma,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px;padding-top:calc(8px + env(safe-area-inset-top))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:21px;color:var(--blue);letter-spacing:-.3px}
+.brand img{width:44px;height:44px;border-radius:50%;border:2px solid var(--yellow);background:#fff;object-fit:cover}
+.lang{display:flex;background:var(--sky);border-radius:99px;padding:3px}
+.lang button{padding:7px 12px;border-radius:99px;font-size:13px;font-weight:650;color:var(--muted)}
+.lang button.on{background:var(--blue);color:#fff}
+main{max-width:640px;margin:0 auto;padding:14px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1B56D6 0%,#0F2F7A 100%);border-radius:24px;color:#fff;padding:22px 20px;min-height:210px;display:flex;align-items:center;gap:6px}
+.hero:before,.hero:after{content:"";position:absolute;height:6px;border-radius:6px;background:var(--yellow);transform:skewX(-30deg)}
+.hero:before{width:70px;right:-14px;top:22px}
+.hero:after{width:44px;right:-8px;top:38px;opacity:.8}
+.hero .txt{flex:1;position:relative;z-index:1}
+.hero h1{margin:0 0 8px;font-size:27px;line-height:1.12;letter-spacing:-.5px}
+.hero p{margin:0 0 14px;color:#d6e3ff;font-size:14.5px}
+.hero .mascot{width:128px;height:128px;border-radius:50%;background:#fff;border:4px solid var(--yellow);object-fit:cover;object-position:50% 12%;flex:none;position:relative;z-index:1;box-shadow:0 8px 24px #0004}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yellow);color:#1b2340;font-weight:750;padding:12px 18px;border-radius:14px;font-size:15px}
+.btn.blue{background:var(--blue);color:#fff}
+.btn.ghost{background:#fff;color:var(--blue);border:1.5px solid var(--line)}
+.btn.block{width:100%}
+.btn:active{transform:scale(.98)}
+h2{font-size:18px;margin:24px 2px 10px}
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:8px;min-height:104px;box-shadow:0 2px 10px #1b56d60d}
+.cat .ic{width:44px;height:44px;border-radius:14px;background:var(--sky);display:grid;place-items:center;font-size:23px}
+.cat b{font-size:15px;line-height:1.2}
+.cat small{color:var(--muted);font-size:12.5px;line-height:1.25}
+.cat.wide{grid-column:1/-1;flex-direction:row;align-items:center;min-height:0;background:var(--sky);border-style:dashed;border-color:#a9c0f5}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px #1b56d60d}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--sky);color:var(--blue);white-space:nowrap}
+.tag.y{background:#fff3c4;color:#7a5b00}.tag.g{background:#dcf5e5;color:#157a3a}.tag.r{background:#eef0f4;color:#667}
+.muted{color:var(--muted);font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}
+.chip{flex:none;padding:9px 14px;border-radius:99px;background:#fff;border:1.5px solid var(--line);font-size:14px;font-weight:600;color:var(--muted)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.field{margin:12px 0}
+.field label{display:block;font-size:13px;font-weight:650;color:var(--muted);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff;font-size:16px}
+.field textarea{min-height:88px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.steps{list-style:none;margin:14px 0 4px;padding:0}
+.steps li{display:flex;gap:12px;align-items:flex-start;position:relative;padding-bottom:14px;color:var(--muted);font-size:14.5px}
+.steps li:last-child{padding-bottom:0}
+.steps li:before{content:"";position:absolute;inset-inline-start:11px;top:24px;bottom:0;width:2px;background:var(--line)}
+.steps li:last-child:before{display:none}
+.steps .dot{width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;flex:none;display:grid;place-items:center;font-size:12px;color:#fff;z-index:1}
+.steps li.done{color:var(--ink)}.steps li.done .dot{background:var(--blue);border-color:var(--blue)}.steps li.done:before{background:var(--blue)}
+.steps li.now{color:var(--ink);font-weight:700}.steps li.now .dot{border-color:var(--yellow);background:var(--yellow);box-shadow:0 0 0 5px #f5c51840}
+.bar{height:8px;background:var(--sky);border-radius:9px;overflow:hidden;margin-top:12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--yellow));border-radius:9px;transition:width .5s}
+.btns{display:flex;gap:8px;margin-top:12px}.btns .btn{flex:1}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+.tabs button{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;font-size:12px;font-weight:650;color:var(--muted);position:relative}
+.tabs button span.i{font-size:21px;line-height:1}
+.tabs button.on{color:var(--blue);background:var(--sky)}
+.tabs .n{position:absolute;top:2px;inset-inline-start:calc(50% + 6px);background:var(--yellow);color:#1b2340;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px;font-weight:800}
+.empty{text-align:center;padding:30px 10px;color:var(--muted)}
+.empty .big{font-size:40px}
+.foot{text-align:center;color:var(--muted);font-size:12.5px;margin:22px 0 4px}
+.foot a,.foot button{color:var(--blue);text-decoration:underline;font-size:12.5px}
+.toast{position:fixed;left:50%;bottom:calc(var(--bar) + env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);background:var(--navy);color:#fff;padding:11px 18px;border-radius:14px;font-size:14px;z-index:50;max-width:90vw;box-shadow:0 8px 24px #0004}
+.hide{display:none!important}
+@media(min-width:700px){.cats{grid-template-columns:repeat(3,1fr)}.cat.wide{grid-column:span 3}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="../icons/errand-boy-badge.png" width="44" height="44" alt=""><span>Errand Boy</span></div>
+  <div class="lang" role="group" aria-label="Language"><button type="button" id="bEn" onclick="setLang('en')">EN</button><button type="button" id="bHe" onclick="setLang('he')">עב</button></div>
+</header>
+<main id="main"></main>
+<nav class="tabs" id="tabs"></nav>
+<div class="toast hide" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LANG_KEY="errand-boy-lang",STATE_KEY="errand-boy-opt2-v1",STEP_MS=9000;
+const T={en:{
+ tagline:"Your personal errand runner",heroTitle:"Tell your Errand Boy what you need.",heroText:"Pickups, dry cleaning, groceries, returns. We run it, you track it.",heroBtn:"Start an errand",
+ nHome:"Home",nNew:"New errand",nTrack:"Tracker",nProfile:"Profile",
+ catsTitle:"Quick errands",cPick:"Pickups & Drop-offs",cPickD:"Grab it here, bring it there",cDry:"Dry Cleaning",cDryD:"Pickup and return, same or next day",cGro:"Groceries & Pharmacy",cGroD:"Your list, delivered",cPkg:"Packages & Returns",cPkgD:"Post office, UPS, store returns",cCus:"Custom request",cCusD:"Anything else. Just ask.",
+ activeTitle:"Active errand",noActive:"No active errands yet.",seeAll:"See all",
+ newTitle:"Tell your Errand Boy what you need",kind:"Type of errand",what:"What do you need?",whatPh:"e.g. Pick up 3 shirts from the cleaner and bring them home",pickup:"Pickup",drop:"Drop-off",pickPh:"Where from?",dropPh:"Where to?",when:"When",wASAP:"As soon as possible",wToday:"Today",wTom:"Tomorrow",wPick:"Pick a time",time:"Time",send:"Request errand",
+ est:"Estimated total",quote:"Quote ready. Approve to send your Errand Boy.",approve:"Approve",decline:"Decline",
+ trackTitle:"Errand tracker",trackEmpty:"Nothing to track yet. Start an errand and it shows up here.",
+ sQuote:"Awaiting your approval",sOn:"In progress",sDone:"Delivered",sDecl:"Declined",
+ st0:"Request approved",st1:"Errand Boy assigned",st2:"Picked up",st3:"On the way",st4:"Delivered",
+ eta:"Updates live every few seconds (demo)",from:"From",to:"To",pasts:"Past errands",
+ profTitle:"Your profile",pName:"Name",pArea:"Home area",pNote:"Notes for your Errand Boy",pLimit:"Approval limit",lEvery:"Approve every errand",l50:"Pre-approve up to $50",l150:"Pre-approve up to $150",save:"Save",
+ defName:"The Cohen Family",defArea:"North Miami Beach, FL",defNote:"Ring the bell and leave with the doorman",
+ demo:"Demo only. No real errands or payments.",reset:"Reset demo",resetQ:"Reset all demo activity?",option1:"Try Option 1",
+ tCreated:"Errand requested",tApproved:"Approved. Your Errand Boy is on it.",tDeclined:"Errand declined",tSaved:"Saved",tReset:"Demo reset",tNeed:"Tell us what you need first",
+ k_pickup:"Pickup & drop-off",k_dry:"Dry cleaning",k_grocery:"Groceries & pharmacy",k_package:"Package & return",k_custom:"Custom request",asap:"ASAP",today:"Today",tomorrow:"Tomorrow"},
+he:{
+ tagline:"שליח הסידורים האישי שלכם",heroTitle:"ספרו ל-Errand Boy מה אתם צריכים.",heroText:"איסוף ומסירה, ניקוי יבש, מכולת, החזרות. אנחנו רצים, אתם עוקבים.",heroBtn:"פותחים סידור",
+ nHome:"בית",nNew:"סידור חדש",nTrack:"מעקב",nProfile:"פרופיל",
+ catsTitle:"סידורים מהירים",cPick:"איסוף ומסירה",cPickD:"לוקחים מכאן ומביאים לשם",cDry:"ניקוי יבש",cDryD:"איסוף והחזרה, באותו יום או למחרת",cGro:"מכולת ובית מרקחת",cGroD:"הרשימה שלכם, עד הדלת",cPkg:"חבילות והחזרות",cPkgD:"דואר, UPS, החזרות לחנות",cCus:"בקשה מיוחדת",cCusD:"כל דבר אחר. פשוט תבקשו.",
+ activeTitle:"סידור פעיל",noActive:"אין סידורים פעילים כרגע.",seeAll:"הכול",
+ newTitle:"ספרו ל-Errand Boy מה אתם צריכים",kind:"סוג הסידור",what:"מה צריך?",whatPh:"למשל: לאסוף 3 חולצות מהניקוי ולהביא הביתה",pickup:"איסוף",drop:"מסירה",pickPh:"מאיפה?",dropPh:"לאן?",when:"מתי",wASAP:"הכי מהר שאפשר",wToday:"היום",wTom:"מחר",wPick:"לבחור שעה",time:"שעה",send:"שליחת בקשה",
+ est:"הערכת עלות",quote:"ההצעה מוכנה. אשרו כדי לשלוח את השליח.",approve:"אישור",decline:"דחייה",
+ trackTitle:"מעקב סידורים",trackEmpty:"עדיין אין מה לעקוב. פתחו סידור והוא יופיע כאן.",
+ sQuote:"ממתין לאישור",sOn:"בדרך",sDone:"נמסר",sDecl:"נדחה",
+ st0:"הבקשה אושרה",st1:"שליח שובץ",st2:"נאסף",st3:"בדרך אליכם",st4:"נמסר",
+ eta:"מתעדכן בזמן אמת (הדגמה)",from:"מאת",to:"אל",pasts:"סידורים קודמים",
+ profTitle:"הפרופיל שלכם",pName:"שם",pArea:"אזור מגורים",pNote:"הערות לשליח",pLimit:"מגבלת אישור",lEvery:"לאשר כל סידור",l50:"אישור מראש עד 50$",l150:"אישור מראש עד 150$",save:"שמירה",
+ defName:"משפחת כהן",defArea:"נורת' מיאמי ביץ', פלורידה",defNote:"לצלצל בפעמון ולמסור לשומר",
+ demo:"הדגמה בלבד. אין סידורים או תשלומים אמיתיים.",reset:"איפוס הדגמה",resetQ:"לאפס את כל פעילות ההדגמה?",option1:"לאפשרות 1",
+ tCreated:"הבקשה נשלחה",tApproved:"אושר. השליח כבר בדרך.",tDeclined:"הסידור נדחה",tSaved:"נשמר",tReset:"ההדגמה אופסה",tNeed:"כתבו קודם מה צריך",
+ k_pickup:"איסוף ומסירה",k_dry:"ניקוי יבש",k_grocery:"מכולת ובית מרקחת",k_package:"חבילה והחזרה",k_custom:"בקשה מיוחדת",asap:"הכי מהר",today:"היום",tomorrow:"מחר"}};
+const KINDS={pickup:{ic:"📦",p:18,t:"cPick",d:"cPickD"},dry:{ic:"👔",p:25,t:"cDry",d:"cDryD"},grocery:{ic:"🛒",p:22,t:"cGro",d:"cGroD"},package:{ic:"↩️",p:20,t:"cPkg",d:"cPkgD"},custom:{ic:"✨",p:30,t:"cCus",d:"cCusD"}};
+const KIND_LABEL={pickup:"k_pickup",dry:"k_dry",grocery:"k_grocery",package:"k_package",custom:"k_custom"};
+let lang="en";try{lang=localStorage.getItem(LANG_KEY)||(localStorage.getItem("concierge-one-lang")==="he"?"he":"en");if(lang!=="he")lang="en"}catch(e){}
+const t=k=>(T[lang]&&T[lang][k])||T.en[k]||k;
+const defProfile=()=>({name:T.en.defName,area:T.en.defArea,note:T.en.defNote,limit:"every"});
+const initial=()=>({tab:"home",kind:"pickup",when:"asap",errands:[],profile:defProfile(),draft:{}});
+let S;try{S=JSON.parse(localStorage.getItem(STATE_KEY))||initial()}catch(e){S=initial()}
+if(!S||!Array.isArray(S.errands)||!S.profile)S=initial();
+if(!S.draft)S.draft={};
+const save=()=>{try{localStorage.setItem(STATE_KEY,JSON.stringify(S))}catch(e){}};
+const money=n=>"$"+Number(n).toLocaleString("en-US");
+let tm;function toast(k){const el=$("toast");el.textContent=t(k);el.classList.remove("hide");clearTimeout(tm);tm=setTimeout(()=>el.classList.add("hide"),2600)}
+const STEPS=["st0","st1","st2","st3","st4"];
+function stepOf(e){if(e.status!=="active")return -1;return Math.min(4,Math.floor((Date.now()-e.t0)/STEP_MS))}
+function state(e){if(e.status==="quote")return"quote";if(e.status==="declined")return"declined";return stepOf(e)>=4?"done":"active"}
+function tagFor(e){const s=state(e);return s==="quote"?'<span class="tag y">'+esc(t("sQuote"))+'</span>':s==="active"?'<span class="tag">'+esc(t("sOn"))+'</span>':s==="done"?'<span class="tag g">'+esc(t("sDone"))+'</span>':'<span class="tag r">'+esc(t("sDecl"))+'</span>'}
+function whenLabel(e){return e.when==="time"?(e.time||t("today")):e.when==="today"?t("today"):e.when==="tomorrow"?t("tomorrow"):t("asap")}
+function setLang(l){lang=l==="he"?"he":"en";try{localStorage.setItem(LANG_KEY,lang)}catch(e){}render()}
+function go(tab){S.tab=tab;save();render();scrollTo(0,0)}
+function pick(kind){S.kind=kind;S.tab="new";save();render();scrollTo(0,0)}
+function setWhen(w){readDraft();S.when=w;save();render()}
+function setKind(k){readDraft();S.kind=k;save();render()}
+function readDraft(){const d={};["fWhat","fPick","fDrop","fTime"].forEach(id=>{const el=$(id);if(el)d[id]=el.value});if(Object.keys(d).length)S.draft=Object.assign(S.draft||{},d)}
+function submitErrand(ev){ev.preventDefault();readDraft();const d=S.draft;const what=(d.fWhat||"").trim();if(!what){toast("tNeed");return}
+ S.errands.unshift({id:Date.now(),kind:S.kind,what,from:(d.fPick||"").trim(),to:(d.fDrop||"").trim(),when:S.when,time:d.fTime||"",price:KINDS[S.kind].p,status:"quote",t0:0});
+ S.draft={};S.tab="track";save();render();toast("tCreated");scrollTo(0,0)}
+function decide(id,ok){const e=S.errands.find(x=>x.id===id);if(!e||e.status!=="quote")return;if(ok){e.status="active";e.t0=Date.now()}else e.status="declined";save();render();toast(ok?"tApproved":"tDeclined")}
+function saveProfile(ev){ev.preventDefault();S.profile={name:$("pName").value,area:$("pArea").value,note:$("pNote").value,limit:$("pLimit").value};save();render();toast("tSaved")}
+function resetDemo(){if(!confirm(t("resetQ")))return;S=initial();save();render();toast("tReset")}
+function pv(f,k){const v=S.profile[f];return(v===T.en[k]||v===T.he[k])?t(k):v}
+function errandTitle(e){return t(KIND_LABEL[e.kind]||"k_custom")}
+function card(e,full){const s=stepOf(e);const st=state(e);
+ let h='<article class="card"><div class="row"><b>'+KINDS[e.kind].ic+" "+esc(errandTitle(e))+'</b>'+tagFor(e)+'</div><p class="muted" style="margin:8px 0 0">'+esc(e.what)+'</p>';
+ if(e.from||e.to)h+='<p class="muted" style="margin:6px 0 0">'+(e.from?esc(t("from"))+": <b>"+esc(e.from)+"</b> ":"")+(e.to?" "+esc(t("to"))+": <b>"+esc(e.to)+"</b>":"")+'</p>';
+ h+='<p class="muted" style="margin:6px 0 0">'+esc(whenLabel(e))+" · "+esc(t("est"))+": <b>"+money(e.price)+"</b></p>";
+ if(st==="quote")h+='<div class="btns"><button class="btn blue" onclick="decide('+e.id+',true)">'+esc(t("approve"))+'</button><button class="btn ghost" onclick="decide('+e.id+',false)">'+esc(t("decline"))+'</button></div>';
+ if(st==="active"||st==="done"){if(full){h+='<ul class="steps">'+STEPS.map((k,i)=>'<li class="'+(i<s||(i===4&&s===4)?"done":i===s?"now":"")+'"><span class="dot">'+(i<s||s===4?"✓":"")+'</span><span>'+esc(t(k))+'</span></li>').join("")+'</ul>'}
+  h+='<div class="bar"><i style="width:'+Math.round((s+1)/5*100)+'%"></i></div>';if(st==="active")h+='<p class="muted" style="margin:8px 0 0;font-size:12.5px">'+esc(t("eta"))+'</p>'}
+ return h+'</article>'}
+function home(){const act=S.errands.find(e=>["active","quote"].includes(state(e)));
+ return '<section class="hero"><div class="txt"><h1>'+esc(t("heroTitle"))+'</h1><p>'+esc(t("heroText"))+'</p><button class="btn" onclick="go(\'new\')">'+esc(t("heroBtn"))+' →</button></div><img class="mascot" src="../icons/errand-boy-logo.jpg" alt="Errand Boy" width="210" height="210"></section>'+
+ '<h2>'+esc(t("catsTitle"))+'</h2><div class="cats">'+["pickup","dry","grocery","package"].map(k=>'<button class="cat" onclick="pick(\''+k+'\')"><span class="ic">'+KINDS[k].ic+'</span><b>'+esc(t(KINDS[k].t))+'</b><small>'+esc(t(KINDS[k].d))+'</small></button>').join("")+
+ '<button class="cat wide" onclick="pick(\'custom\')"><span class="ic" style="background:#fff">✨</span><span><b>'+esc(t("cCus"))+'</b><br><small>'+esc(t("cCusD"))+'</small></span></button></div>'+
+ '<h2>'+esc(t("activeTitle"))+'</h2>'+(act?card(act,true):'<div class="card muted">'+esc(t("noActive"))+'</div>')}
+function newPage(){const d=S.draft||{};
+ return '<h2 style="margin-top:6px">'+esc(t("newTitle"))+'</h2><form class="card" onsubmit="submitErrand(event)"><label class="muted" style="font-weight:650">'+esc(t("kind"))+'</label><div class="chips">'+Object.keys(KINDS).map(k=>'<button type="button" class="chip '+(S.kind===k?"on":"")+'" onclick="setKind(\''+k+'\')">'+KINDS[k].ic+" "+esc(t(KIND_LABEL[k]))+'</button>').join("")+'</div>'+
+ '<div class="field"><label for="fWhat">'+esc(t("what"))+'</label><textarea id="fWhat" placeholder="'+esc(t("whatPh"))+'">'+esc(d.fWhat||"")+'</textarea></div>'+
+ '<div class="two"><div class="field"><label for="fPick">'+esc(t("pickup"))+'</label><input id="fPick" placeholder="'+esc(t("pickPh"))+'" value="'+esc(d.fPick||"")+'"></div><div class="field"><label for="fDrop">'+esc(t("drop"))+'</label><input id="fDrop" placeholder="'+esc(t("dropPh"))+'" value="'+esc(d.fDrop||"")+'"></div></div>'+
+ '<label class="muted" style="font-weight:650">'+esc(t("when"))+'</label><div class="chips">'+[["asap","wASAP"],["today","wToday"],["tomorrow","wTom"],["time","wPick"]].map(([k,l])=>'<button type="button" class="chip '+(S.when===k?"on":"")+'" onclick="setWhen(\''+k+'\')">'+esc(t(l))+'</button>').join("")+'</div>'+
+ (S.when==="time"?'<div class="field"><label for="fTime">'+esc(t("time"))+'</label><input id="fTime" type="time" value="'+esc(d.fTime||"")+'"></div>':"")+
+ '<div class="row" style="margin:6px 0 14px"><span class="muted">'+esc(t("est"))+'</span><b style="font-size:20px">'+money(KINDS[S.kind].p)+'</b></div><button class="btn blue block" type="submit">'+esc(t("send"))+'</button></form>'}
+function track(){const act=S.errands.filter(e=>["active","quote"].includes(state(e)));const past=S.errands.filter(e=>!act.includes(e));
+ if(!S.errands.length)return '<div class="empty"><div class="big">🧢</div><p>'+esc(t("trackEmpty"))+'</p><button class="btn blue" onclick="go(\'new\')">'+esc(t("heroBtn"))+'</button></div>';
+ return '<h2 style="margin-top:6px">'+esc(t("trackTitle"))+'</h2>'+act.map(e=>card(e,true)).join("")+(past.length?'<h2>'+esc(t("pasts"))+'</h2>'+past.map(e=>card(e,false)).join(""):"")}
+function profile(){const p=S.profile;const o=(v,k)=>'<option value="'+v+'"'+(p.limit===v?" selected":"")+'>'+esc(t(k))+'</option>';
+ return '<h2 style="margin-top:6px">'+esc(t("profTitle"))+'</h2><form class="card" onsubmit="saveProfile(event)"><div class="field"><label for="pName">'+esc(t("pName"))+'</label><input id="pName" required value="'+esc(pv("name","defName"))+'"></div><div class="field"><label for="pArea">'+esc(t("pArea"))+'</label><input id="pArea" value="'+esc(pv("area","defArea"))+'"></div><div class="field"><label for="pNote">'+esc(t("pNote"))+'</label><input id="pNote" value="'+esc(pv("note","defNote"))+'"></div><div class="field"><label for="pLimit">'+esc(t("pLimit"))+'</label><select id="pLimit">'+o("every","lEvery")+o("50","l50")+o("150","l150")+'</select></div><button class="btn blue block" type="submit">'+esc(t("save"))+'</button></form>'}
+function render(){
+ const keepFocus=document.activeElement&&document.activeElement.id;
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";
+ $("bEn").classList.toggle("on",lang==="en");$("bHe").classList.toggle("on",lang==="he");
+ const pend=S.errands.filter(e=>["active","quote"].includes(state(e))).length;
+ $("tabs").innerHTML=[["home","🏠","nHome"],["new","➕","nNew"],["track","📍","nTrack"],["profile","👤","nProfile"]].map(([id,i,l])=>'<button class="'+(S.tab===id?"on":"")+'" onclick="go(\''+id+'\')"><span class="i">'+i+'</span>'+esc(t(l))+(id==="track"&&pend?'<span class="n">'+pend+'</span>':"")+'</button>').join("");
+ const pages={home,new:newPage,track,profile};
+ $("main").innerHTML=(pages[S.tab]||home)()+'<p class="foot">'+esc(t("demo"))+' · <button type="button" onclick="resetDemo()">'+esc(t("reset"))+'</button> · <a href="../">'+esc(t("option1"))+'</a></p>';
+ if(keepFocus&&$(keepFocus)&&S.tab==="new")try{$(keepFocus).focus()}catch(e){}
+}
+setInterval(()=>{if((S.tab==="track"||S.tab==="home")&&!document.querySelector("input:focus,textarea:focus,select:focus")&&S.errands.some(e=>e.status==="active"&&stepOf(e)<4))render()},2000);
+render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("../sw.js").catch(()=>{});
+</script>
+</body>
+</html>
