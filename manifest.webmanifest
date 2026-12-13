@@ -1,7 +1,7 @@
 {
-  "name": "Concierge One",
-  "short_name": "Concierge One",
-  "description": "Concierge One marketplace demo: order from local vendors and track delivery live.",
+  "name": "Errand Boy",
+  "short_name": "Errand Boy",
+  "description": "Errand Boy marketplace demo: order from local vendors and track delivery live.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

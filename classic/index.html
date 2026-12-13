@@ -3,14 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Concierge One</title>
+  <title>Errand Boy</title>
+  <link rel="icon" type="image/png" href="../icons/favicon-32.png">
   <script>
     (function () {
       try {
         if (localStorage.getItem('concierge-one-lang') === 'he') {
           document.documentElement.lang = 'he';
           document.documentElement.dir = 'rtl';
-          document.title = 'Concierge One';
+          document.title = 'Errand Boy';
         }
       } catch (e) {}
     })();
@@ -55,7 +56,9 @@
     }
     .logo { display: flex; align-items: center; gap: 10px; }
     .monogram {
-      border: 1px solid #b99a60;
+      border: 2px solid #b99a60;
+      background: #fff;
+      object-fit: cover;
       color: #e2c899;
       width: 38px;
       height: 38px;
@@ -382,8 +385,8 @@
 <body>
   <header>
     <div class="logo">
-      <div class="monogram">C</div>
-      <div class="brand">Concierge One<small id="tagline">Private lifestyle service</small></div>
+      <img class="monogram" src="../icons/errand-boy-badge.png" width="38" height="38" alt="">
+      <div class="brand">Errand Boy<small id="tagline">Private lifestyle service</small></div>
     </div>
     <div class="switch" role="group" aria-label="Language">
       <button type="button" id="btnEn" onclick="setLang('en')">English</button>
@@ -403,7 +406,7 @@
 
     const i18n = {
       en: {
-        docTitle: "Concierge One",
+        docTitle: "Errand Boy",
         tagline: "Private lifestyle service",
         langGroup: "Language",
         eyebrow: "Interactive concept",
@@ -416,7 +419,7 @@
         chatName: "Your concierge",
         chatStatus: "Here to help",
         you: "You",
-        botName: "Concierge One",
+        botName: "Errand Boy",
         placeholder: "Type a request…",
         send: "Send",
         quickDinner: "Reserve a kosher dinner",
@@ -485,7 +488,7 @@
         defaultKosher: "Strict kosher — confirm acceptable supervision"
       },
       he: {
-        docTitle: "Concierge One",
+        docTitle: "Errand Boy",
         tagline: "שירות אישי לניהול החיים",
         langGroup: "שפה",
         eyebrow: "הדגמה אינטראקטיבית",
@@ -498,7 +501,7 @@
         chatName: "הקונסיירז׳ שלכם",
         chatStatus: "כאן בשבילכם",
         you: "אתם",
-        botName: "Concierge One",
+        botName: "Errand Boy",
         placeholder: "כתבו בקשה…",
         send: "שליחה",
         quickDinner: "הזמנת ארוחה כשרה",

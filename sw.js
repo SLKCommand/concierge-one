@@ -1,7 +1,7 @@
-// Concierge One demo service worker: caches the app shell so it opens like an app.
+// Errand Boy demo service worker: caches the app shell so it opens like an app.
 // Network-first for the app itself (so updates show up), cache fallback when offline.
-const CACHE = 'c1-market-v1';
-const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
+const CACHE = 'errand-boy-v2';
+const SHELL = ['./', './index.html', './app.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/maskable-512.png', './icons/favicon-32.png', './icons/errand-boy-badge.png', './icons/errand-boy-logo.jpg'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

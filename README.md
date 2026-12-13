@@ -1,4 +1,4 @@
-# Concierge One — marketplace demo
+# Errand Boy — marketplace demo
 
 Live: https://slkcommand.github.io/concierge-one/  ·  Classic single page: https://slkcommand.github.io/concierge-one/classic/
 

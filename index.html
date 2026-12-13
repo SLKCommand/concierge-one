@@ -3,16 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Concierge One</title>
+<title>Errand Boy</title>
 <meta name="theme-color" content="#18352e">
-<meta name="description" content="Concierge One marketplace demo: order from local vendors and track your delivery live.">
+<meta name="description" content="Errand Boy marketplace demo: order from local vendors and track your delivery live.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Concierge One">
+<meta name="apple-mobile-web-app-title" content="Errand Boy">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
@@ -35,7 +36,7 @@ button{cursor:pointer;border:0;background:none}
 header.top{position:sticky;top:0;z-index:1000;background:var(--green);color:var(--paper);padding:calc(10px + var(--safe-top)) 14px 10px}
 .row{display:flex;align-items:center;gap:8px}
 .brand{font-family:Georgia,"Times New Roman",serif;font-size:20px;letter-spacing:.3px;flex:1;display:flex;align-items:center;gap:8px}
-.brand .logo{width:30px;height:30px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-size:13px;font-weight:700}
+.brand .logo{width:36px;height:36px;border-radius:50%;border:2px solid var(--gold);background:#fff;object-fit:cover;flex:none;display:block}
 .pill{border:1px solid rgba(247,245,239,.35);border-radius:999px;padding:5px 11px;font-size:13px;color:var(--paper)}
 .pill.on{background:var(--gold);border-color:var(--gold);color:var(--green);font-weight:600}
 .iconbtn{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--paper);font-size:20px}

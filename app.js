@@ -1,4 +1,4 @@
-/* Concierge One — marketplace demo (customer + vendor + live tracking).
+/* Errand Boy — marketplace demo (customer + vendor + live tracking).
    Everything is simulated in the browser: orders live in localStorage and sync between
    tabs of the same browser with BroadcastChannel. No payments, no real personal data. */
 (function () {
@@ -105,7 +105,7 @@ const T = {
     settings: 'Settings', autoplayLong: 'Auto-play the vendor side', autoplayHelp: 'Great for showing it on one phone: orders get accepted, prepared and dispatched automatically.',
     language: 'Language', reset: 'Reset demo', resetHelp: 'Clears all demo orders and the cart on this device.', resetConfirm: 'Clear all demo orders?', resetDone: 'Demo reset',
     install: 'Install as an app', installIos: 'iPhone: open in Safari → Share button → “Add to Home Screen”.', installAndroid: 'Android: open in Chrome → ⋮ menu → “Install app” / “Add to Home screen”.', installNow: 'Install now',
-    classic: 'Classic Concierge One page', about: 'About this demo', aboutText: 'Everything here is simulated in your browser. Two tabs in the same browser stay in sync (customer in one, vendor in the other). The map is real OpenStreetMap; the driver and route are simulated.',
+    classic: 'Classic Errand Boy page', about: 'About this demo', aboutText: 'Everything here is simulated in your browser. Two tabs in the same browser stay in sync (customer in one, vendor in the other). The map is real OpenStreetMap; the driver and route are simulated.',
     close: 'Close', toastStatus: 'Order update', mapOffline: 'Map unavailable (offline). Tracking still works below.', you: 'You', driverLbl: 'Driver', from: 'From', rides_note: 'Pickup at the demo address',
     progress: 'Trip progress', switchVendor: 'View', cartTab: 'Cart'
   },
@@ -129,7 +129,7 @@ const T = {
     settings: 'הגדרות', autoplayLong: 'הפעלה אוטומטית של צד הספק', autoplayHelp: 'מעולה להצגה בטלפון אחד: ההזמנות מאושרות, מוכנות ונשלחות אוטומטית.',
     language: 'שפה', reset: 'איפוס ההדגמה', resetHelp: 'מוחק את כל הזמנות ההדגמה והסל במכשיר הזה.', resetConfirm: 'למחוק את כל הזמנות ההדגמה?', resetDone: 'ההדגמה אופסה',
     install: 'התקנה כאפליקציה', installIos: 'אייפון: פתחו בספארי ← כפתור השיתוף ← "הוסף למסך הבית".', installAndroid: 'אנדרואיד: פתחו בכרום ← תפריט ⋮ ← "התקנת אפליקציה" / "הוספה למסך הבית".', installNow: 'להתקין עכשיו',
-    classic: 'הדף הקלאסי של Concierge One', about: 'על ההדגמה', aboutText: 'הכול כאן מדומה בדפדפן. שתי כרטיסיות באותו דפדפן מסתנכרנות (לקוח באחת, ספק בשנייה). המפה היא OpenStreetMap אמיתית; השליח והמסלול מדומים.',
+    classic: 'הדף הקלאסי של Errand Boy', about: 'על ההדגמה', aboutText: 'הכול כאן מדומה בדפדפן. שתי כרטיסיות באותו דפדפן מסתנכרנות (לקוח באחת, ספק בשנייה). המפה היא OpenStreetMap אמיתית; השליח והמסלול מדומים.',
     close: 'סגירה', toastStatus: 'עדכון הזמנה', mapOffline: 'המפה לא זמינה (אין חיבור). המעקב ממשיך לעבוד למטה.', you: 'את/ה', driverLbl: 'שליח', from: 'מאת', rides_note: 'איסוף מכתובת ההדגמה',
     progress: 'התקדמות הנסיעה', switchVendor: 'צפייה', cartTab: 'סל'
   }
@@ -224,7 +224,7 @@ function placeOrder() {
   const c = loadCart(); if (!c.vendorId || !cartCount(c)) return;
   const sub = cartSubtotal(c);
   const o = {
-    id: 'C1-' + Math.floor(1000 + Math.random() * 9000), vendorId: c.vendorId,
+    id: 'EB-' + Math.floor(1000 + Math.random() * 9000), vendorId: c.vendorId,
     items: Object.entries(c.items).map(([id, qty]) => ({ id, qty })),
     subtotal: sub, fee: DELIVERY_FEE, total: sub + DELIVERY_FEE,
     status: 'placed', times: { placed: Date.now() }, driver: null, route: null, tripStart: null, tripMs: TRIP_MS
@@ -358,7 +358,7 @@ function frame() {
 // ---------- Views ----------
 function header() {
   return '<header class="top">' +
-    '<div class="row"><div class="brand"><span class="logo">C1</span>Concierge One</div>' +
+    '<div class="row"><div class="brand"><img class="logo" src="icons/errand-boy-badge.png" width="36" height="36" alt="">Errand Boy</div>' +
     '<button class="pill" data-act="lang" aria-label="Language">' + (state.lang === 'en' ? 'עברית' : 'English') + '</button>' +
     '<button class="iconbtn" data-act="settings" aria-label="' + t('settings') + '">⚙︎</button></div>' +
     '<div class="row" style="margin-top:10px"><div class="seg" role="tablist">' +
@@ -535,7 +535,7 @@ function render() {
     body = { vqueue: viewVendorQueue, vtrack: viewVendorTrack }[state.screen] || viewVendorQueue;
   }
   app.innerHTML = header() + '<main>' + body() + '</main>' + cartBar() + bottomNav() + (state.sheet === 'settings' ? settingsSheet() : '');
-  document.title = 'Concierge One';
+  document.title = 'Errand Boy';
   const o = (state.screen === 'track' || state.screen === 'vtrack') ? loadOrders().find(x => x.id === state.orderId) : null;
   if (o) mountMap(o); else mapOrder = null;
   if (lastFocusQ) { const n = document.getElementById('q'); if (n) { n.focus(); try { n.setSelectionRange(caret, caret); } catch (e) {} } }
